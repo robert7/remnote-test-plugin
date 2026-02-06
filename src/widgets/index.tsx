@@ -27,15 +27,16 @@ async function onActivate(plugin: ReactRNPlugin) {
     id: 'editor-command',
     name: 'Editor Command',
     action: async () => {
-      plugin.editor.insertPlainText('Hello World!');
+      console.log('Editor command executed');
+      await plugin.widget.openPopup('sample_widget');
     },
   });
 
   // Show a toast notification to the user.
   await plugin.app.toast("I'm a toast!");
 
-  // Register a sidebar widget.
-  await plugin.app.registerWidget('sample_widget', WidgetLocation.RightSidebar, {
+  // Register widget
+  await plugin.app.registerWidget('sample_widget', WidgetLocation.Popup, {
     dimensions: { height: 'auto', width: '100%' },
   });
 }
