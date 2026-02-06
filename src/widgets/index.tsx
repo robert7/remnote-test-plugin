@@ -32,15 +32,33 @@ async function onActivate(plugin: ReactRNPlugin) {
     },
   });
 
+  // Command to open widget in right sidebar
+  await plugin.app.registerCommand({
+    id: 'pizza-sidebar-command',
+    name: 'Open Pizza in Sidebar',
+    action: async () => {
+      await plugin.window.openWidgetInRightSidebar('sample_pizza_widget');
+    },
+  });
+
   // Show a toast notification to the user.
   await plugin.app.toast("I'm a toast!");
 
-  // Register widget
+  // Register widget in both Popup and RightSidebar locations
   await plugin.app.registerWidget('sample_pizza_widget', WidgetLocation.Popup, {
     dimensions: { height: 'auto', width: '100%' },
   });
+
+  await plugin.app.registerWidget('sample_pizza_widget', WidgetLocation.RightSidebar, {
+    dimensions: { height: 'auto', width: '100%' },
+    widgetTabTitle: 'Pizza',
+    widgetTabIcon: '🍕',
+  });
 }
 
-async function onDeactivate(_: ReactRNPlugin) {}
+async function onDeactivate(plugin: ReactRNPlugin) {
+  await plugin.app.unregisterWidget('sample_pizza_widget', WidgetLocation.Popup);
+  await plugin.app.unregisterWidget('sample_pizza_widget', WidgetLocation.RightSidebar);
+}
 
 declareIndexPlugin(onActivate, onDeactivate);

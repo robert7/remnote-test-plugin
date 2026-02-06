@@ -1,6 +1,6 @@
 # Remnote pizza test plugin
 
-Remnote test plugin
+RemNote playground plugin, to play with RemNote plugin development and widget system.
 
 ## Notes
 
