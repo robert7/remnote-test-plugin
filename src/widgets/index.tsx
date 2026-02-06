@@ -22,38 +22,41 @@ async function onActivate(plugin: ReactRNPlugin) {
     defaultValue: 42,
   });
 
-  // A command that inserts text into the editor if focused.
+  // A command that opens the widget in a popup when executed
+  // Ctrl-K to open command palette, then search "Open Pizza Popup"
   await plugin.app.registerCommand({
     id: 'pizza-command',
-    name: 'Pizza Command',
+    name: 'Open Pizza Popup',
     action: async () => {
       console.log('Editor command executed');
       await plugin.widget.openPopup('sample_pizza_widget');
     },
   });
 
-  // Command to open widget in right sidebar
-  await plugin.app.registerCommand({
-    id: 'pizza-sidebar-command',
-    name: 'Open Pizza in Sidebar',
-    action: async () => {
-      await plugin.window.openWidgetInRightSidebar('sample_pizza_widget');
-    },
-  });
+  // Command to open widget in a pane
+  // TODO doesn;t work - not in a sidebar nor in a pane
+  // await plugin.app.registerCommand({
+  //   id: 'pizza-pane-command',
+  //   name: 'Open Pizza Pane',
+  //   action: async () => {
+  //     await plugin.window.openWidgetInPane('sample_pizza_widget');
+  //   },
+  // });
 
   // Show a toast notification to the user.
-  await plugin.app.toast("I'm a toast!");
+  await plugin.app.toast("Pizza plugin activated!");
 
   // Register widget in both Popup and RightSidebar locations
   await plugin.app.registerWidget('sample_pizza_widget', WidgetLocation.Popup, {
     dimensions: { height: 'auto', width: '100%' },
   });
 
-  await plugin.app.registerWidget('sample_pizza_widget', WidgetLocation.RightSidebar, {
-    dimensions: { height: 'auto', width: '100%' },
-    widgetTabTitle: 'Pizza',
-    widgetTabIcon: '🍕',
-  });
+  // doesn't work - not in a sidebar nor in a pane
+  // await plugin.app.registerWidget('sample_pizza_widget', WidgetLocation.RightSidebar, {
+  //   dimensions: { height: 'auto', width: '100%' },
+  //   widgetTabTitle: 'Pizza',
+  //   widgetTabIcon: '🍕',
+  // });
 }
 
 async function onDeactivate(plugin: ReactRNPlugin) {
