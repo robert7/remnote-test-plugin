@@ -1,17 +1,16 @@
 {
+  "author": "robert7",
+  "name": "Remnote pizza test plugin",
+  "description": "Remnote test plugin",
+  "enableOnMobile": false,
+  "id": "robert7-ov9jup4",
   "manifestVersion": 1,
-  "id": "plugin_template",
-  "name": "Plugin Template",
-  "author": "remnote",
-  "repoUrl": "",
+  "repoUrl": "https://github.com/remnoteio/remnote-plugin-template-react",
   "version": {
     "major": 0,
     "minor": 0,
     "patch": 1
   },
-  "theme": [],
-  "enableOnMobile": false,
-  "description": "",
   "requestNative": false,
   "requiredScopes": [
     {
