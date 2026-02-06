@@ -24,11 +24,11 @@ async function onActivate(plugin: ReactRNPlugin) {
 
   // A command that inserts text into the editor if focused.
   await plugin.app.registerCommand({
-    id: 'editor-command',
-    name: 'Editor Command',
+    id: 'pizza-command',
+    name: 'Pizza Command',
     action: async () => {
       console.log('Editor command executed');
-      await plugin.widget.openPopup('sample_widget');
+      await plugin.widget.openPopup('sample_pizza_widget');
     },
   });
 
@@ -36,7 +36,7 @@ async function onActivate(plugin: ReactRNPlugin) {
   await plugin.app.toast("I'm a toast!");
 
   // Register widget
-  await plugin.app.registerWidget('sample_widget', WidgetLocation.Popup, {
+  await plugin.app.registerWidget('sample_pizza_widget', WidgetLocation.Popup, {
     dimensions: { height: 'auto', width: '100%' },
   });
 }
