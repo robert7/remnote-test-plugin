@@ -22,45 +22,17 @@ async function onActivate(plugin: ReactRNPlugin) {
     defaultValue: 42,
   });
 
-  // A command that opens the widget in a popup when executed
-  // Ctrl-K to open command palette, then search "Open Pizza Popup"
-  await plugin.app.registerCommand({
-    id: 'pizza-command',
-    name: 'Open Pizza Popup',
-    action: async () => {
-      console.log('Editor command executed');
-      await plugin.widget.openPopup('sample_pizza_widget');
-    },
-  });
-
-  // Command to open widget in a pane
-  // TODO doesn;t work - not in a sidebar nor in a pane
-  // await plugin.app.registerCommand({
-  //   id: 'pizza-pane-command',
-  //   name: 'Open Pizza Pane',
-  //   action: async () => {
-  //     await plugin.window.openWidgetInPane('sample_pizza_widget');
-  //   },
-  // });
-
   // Show a toast notification to the user.
   await plugin.app.toast("Pizza plugin activated!");
 
-  // Register widget in both Popup and RightSidebar locations
-  await plugin.app.registerWidget('sample_pizza_widget', WidgetLocation.Popup, {
-    dimensions: { height: 'auto', width: '100%' },
+  // Register widget in right sidebar with image URL icon (emoji doesn't work)
+  await plugin.app.registerWidget('sample_pizza_widget', WidgetLocation.RightSidebar, {
+    dimensions: { height: '100%', width: '100%' },
+    widgetTabIcon: 'https://i.imgur.com/MLaBDJw.png', // History plugin's proven icon
   });
-
-  // doesn't work - not in a sidebar nor in a pane
-  // await plugin.app.registerWidget('sample_pizza_widget', WidgetLocation.RightSidebar, {
-  //   dimensions: { height: 'auto', width: '100%' },
-  //   widgetTabTitle: 'Pizza',
-  //   widgetTabIcon: '🍕',
-  // });
 }
 
 async function onDeactivate(plugin: ReactRNPlugin) {
-  await plugin.app.unregisterWidget('sample_pizza_widget', WidgetLocation.Popup);
   await plugin.app.unregisterWidget('sample_pizza_widget', WidgetLocation.RightSidebar);
 }
 

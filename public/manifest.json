@@ -1,11 +1,11 @@
 {
   "author": "robert7",
-  "name": "Remnote pizza test plugin",
-  "description": "Remnote test plugin",
+  "name": "Remnote Pizza Playground",
+  "description": "Simplest plugin to play with the Remnote plugin SDK",
   "enableOnMobile": false,
   "id": "robert7-ov9jup4",
   "manifestVersion": 1,
-  "repoUrl": "https://github.com/remnoteio/remnote-plugin-template-react",
+  "repoUrl": "https://github.com/robert7/remnote-test-plugin",
   "version": {
     "major": 0,
     "minor": 0,
